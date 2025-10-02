@@ -29,10 +29,10 @@ from os.path import expanduser
 
 import processing # type: ignore
 import psycopg2
-from PyQt5.QtCore import *
-from PyQt5.QtGui import *
-from PyQt5.QtSql import *
-from PyQt5.QtWidgets import (QAction, QApplication, QColorDialog, QFileDialog,
+from qgis.PyQt.QtCore import *
+from qgis.PyQt.QtGui import *
+from qgis.PyQt.QtSql import *
+from qgis.PyQt.QtWidgets import (QAction, QApplication, QColorDialog, QFileDialog,
                              QMessageBox, QToolBar)
 from qgis.core import (Qgis, QgsDataSourceUri, QgsFeature, QgsField,
                        QgsFillSymbol, QgsGradientColorRamp,
@@ -54,7 +54,7 @@ from .resources import *
 Variables globals per a la connexio
 i per guardar el color dels botons
 """
-Versio_modul = "V_Q3.250217"
+Versio_modul = "V_Q4.251002"
 nomBD1 = ""
 contra1 = ""
 host1 = ""
@@ -642,16 +642,16 @@ class Indicadors_Habitatge:
     def SetTooltipIndicadors(self):
         """Aquesta funció estableix els tooltips dels indicadors per a que l'usuari pugui veure una descripció de cadascun d'ells"""
         self.dlg.comboIndicador.setItemData(1, "Sup. construïda amb ús d'habitatge/nombre d'habitants",
-                                            QtCore.Qt.ToolTipRole)
+                                            QtCore.Qt.ItemDataRole.ToolTipRole)
         self.dlg.comboIndicador.setItemData(2, "Sup. construïda amb ús d'habitatge/Sup. geomètrica (solar)",
-                                            QtCore.Qt.ToolTipRole)
+                                            QtCore.Qt.ItemDataRole.ToolTipRole)
         self.dlg.comboIndicador.setItemData(3, "Sup. construïda per a qualsevol ús/Sup. geometrica (solar)",
-                                            QtCore.Qt.ToolTipRole)
+                                            QtCore.Qt.ItemDataRole.ToolTipRole)
         self.dlg.comboIndicador.setItemData(4, "Sup. construïda en planta baixa/Sup. geomètrica (solar)",
-                                            QtCore.Qt.ToolTipRole)
-        self.dlg.comboIndicador_2.setItemData(1, "Any construcció", QtCore.Qt.ToolTipRole)
+                                            QtCore.Qt.ItemDataRole.ToolTipRole)
+        self.dlg.comboIndicador_2.setItemData(1, "Any construcció", QtCore.Qt.ItemDataRole.ToolTipRole)
         self.dlg.comboIndicador_3.setItemData(1, "Nombre de plantes edifici mes alt de la parcel·la",
-                                            QtCore.Qt.ToolTipRole)
+                                            QtCore.Qt.ItemDataRole.ToolTipRole)
 
     def on_checkRB_color(self, enabled):
         if enabled:
@@ -663,7 +663,7 @@ class Indicadors_Habitatge:
 
     def on_checkAddTags(self, state):
         '''Aquesta funcio habilita o deshabilitat els diferents elements de les etiquetes'''
-        if state != QtCore.Qt.Checked:
+        if state != QtCore.Qt.CheckState.Checked:
             self.dlg.mida.setEnabled(False)
             self.dlg.colorTag.setEnabled(False)
             self.dlg.decimals.setEnabled(False)
@@ -685,7 +685,7 @@ class Indicadors_Habitatge:
         estilo = 'border:1px solid #000000; background-color: ' + micolorTag.name()
         self.dlg.colorTag.setStyleSheet(estilo)
         self.dlg.colorTag.setAutoFillBackground(True)
-        pep = self.dlg.colorTag.palette().color(1)
+        pep = self.dlg.colorTag.palette().color(QPalette.ColorRole.Button)
         pass
 
     def on_checkRB_degradat(self, enabled):
@@ -711,7 +711,7 @@ class Indicadors_Habitatge:
         estilo = 'border:1px solid #000000; background-color: ' + micolorTag.name()
         self.dlg.colorTag.setStyleSheet(estilo)
         self.dlg.colorTag.setAutoFillBackground(True)
-        pep = self.dlg.colorTag.palette().color(1)
+        pep = self.dlg.colorTag.palette().color(QPalette.ColorRole.Button)
         pass
 
     def on_click_Color(self):
@@ -723,7 +723,7 @@ class Indicadors_Habitatge:
         estilo = 'border:1px solid #000000; background-color: ' + micolor.name()
         self.dlg.color.setStyleSheet(estilo)
         self.dlg.color.setAutoFillBackground(True)
-        pep = self.dlg.color.palette().color(1)
+        pep = self.dlg.color.palette().color(QPalette.ColorRole.Button)
         pass
 
     def controlErrorsInput(self):
@@ -1056,7 +1056,7 @@ class Indicadors_Habitatge:
                 symbols = vlayer_temp.renderer().symbols(QgsRenderContext())
                 symbol = symbols[0]
                 if self.dlg.RB_color.isChecked():
-                    symbol.setColor(self.dlg.color.palette().color(1))
+                    symbol.setColor(self.dlg.color.palette().color(QPalette.ColorRole.Button))
                     vlayer.setOpacity(self.dlg.Transparencia.value() / 100)
                 else:
                     if self.dlg.tabWidget.currentIndex() != 1:
@@ -1403,7 +1403,7 @@ class Indicadors_Habitatge:
             path = QFileDialog.getExistingDirectory(self.dlg,
                                                     "Busca la carpeta que conté els arxius provinents del mòdul TAULA RESUM",
                                                     Path_Inicial + "/",
-                                                    QFileDialog.ShowDirsOnly)
+                                                    QFileDialog.Option.ShowDirsOnly)
             noTrobat = True
             while noTrobat:
                 if (path != ''):
@@ -1453,7 +1453,7 @@ class Indicadors_Habitatge:
                         print("No hi ha l'arxiu")
                         path = QFileDialog.getExistingDirectory(self.dlg,
                                                                 "Busca la carpeta que conté els arxius provinents del mòdul TAULA RESUM",
-                                                                Path_Inicial + "\\", QFileDialog.ShowDirsOnly)
+                                                                Path_Inicial + "\\", QFileDialog.Option.ShowDirsOnly)
                 else:
                     print("Cancelat")
                     self.progress_changed(0)
@@ -2280,7 +2280,7 @@ class Indicadors_Habitatge:
         Llista_Camps_Metodes = [f"zone_{Fitxer}", f"parcel_temp_{Fitxer}", "seccions", "barris", "districtes_postals", "districtes"]
         # Run the dialog event loop
         self.populateComboBox(self.dlg.comboConnexio, conn, 'Selecciona connexió', True)
-        result = self.dlg.exec_()
+        result = self.dlg.exec()
         # See if OK was pressed
         if result:
             # Do something useful here - delete the line containing pass and
